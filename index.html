@@ -1,0 +1,1474 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+
+<title>THREEFOLD — Creative Visual Studio</title>
+<meta name="description" content="THREEFOLD adalah studio kreatif independen yang menyediakan layanan fotografi, videografi, editing, dan produksi visual.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --black: #080808;
+    --dark: #101010;
+    --panel: #151515;
+    --gray: #888888;
+    --light-gray: #bcbcbc;
+    --white: #f3f3f3;
+    --line: #303030;
+    --serif: 'Cinzel', serif;
+    --sans: 'Montserrat', sans-serif;
+    --mono: 'DM Mono', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--sans);
+    overflow-x: hidden;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 99;
+    opacity: .035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+::selection {
+    background: white;
+    color: black;
+}
+
+.container {
+    width: 88%;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.mono {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--gray);
+}
+
+.accent-line {
+    width: 42px;
+    height: 2px;
+    background: var(--white);
+    margin-bottom: 24px;
+}
+
+.section {
+    padding: 125px 0;
+    border-top: 1px solid var(--line);
+}
+
+.section-heading {
+    font-family: var(--serif);
+    font-size: clamp(35px, 6vw, 70px);
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -2px;
+}
+
+.section-description {
+    color: var(--gray);
+    line-height: 1.9;
+    font-size: 13px;
+    max-width: 540px;
+    margin-top: 24px;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(8,8,8,.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,255,255,.09);
+}
+
+.nav-inner {
+    width: 88%;
+    max-width: 1400px;
+    height: 82px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.brand-name {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.brand-name small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 7px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: var(--gray);
+    margin-top: 3px;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-menu a {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--light-gray);
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.nav-menu a:hover {
+    color: white;
+}
+
+.nav-cta {
+    border: 1px solid #777;
+    padding: 13px 20px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.nav-cta:hover {
+    background: white;
+    color: black;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 850px;
+    height: 100vh;
+    max-height: 1100px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    background: #080808;
+}
+
+.hero-background {
+    position: absolute;
+    top: 50%;
+    right: 5%;
+    transform: translateY(-50%);
+    width: 55%;
+    height: 80%;
+    object-fit: contain;
+    opacity: 0.35;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.hero-content {
+    width: 88%;
+    max-width: 1400px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+    padding-top: 80px;
+}
+
+.hero-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #bdbdbd;
+    margin-bottom: 35px;
+}
+
+.hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(65px, 11vw, 150px);
+    line-height: .95;
+    font-weight: 800;
+    letter-spacing: -5px;
+}
+
+.hero h1 span {
+    display: block;
+}
+
+.hero h1 .second {
+    color: transparent;
+    -webkit-text-stroke: 1px white;
+}
+
+.hero-subtitle {
+    max-width: 470px;
+    font-size: 13px;
+    line-height: 2;
+    color: #b1b1b1;
+    margin-top: 35px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 17px 25px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+    transition: .3s;
+    border: 1px solid white;
+}
+
+.button.primary {
+    background: white;
+    color: black;
+}
+
+.button.primary:hover {
+    background: transparent;
+    color: white;
+}
+
+.button.secondary {
+    background: transparent;
+    color: white;
+    border-color: #555;
+}
+
+.button.secondary:hover {
+    background: white;
+    color: black;
+}
+
+.hero-footer {
+    position: absolute;
+    bottom: 45px;
+    left: 6%;
+    right: 6%;
+    display: flex;
+    justify-content: space-between;
+    z-index: 3;
+}
+
+/* INTRO STRIP */
+
+.intro-strip {
+    background: #141414;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 27px 0;
+}
+
+.strip-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.strip-item {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #aaa;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 90px;
+    align-items: center;
+}
+
+.about-visual {
+    position: relative;
+    min-height: 460px;
+    border: 1px solid #333;
+    overflow: hidden;
+}
+
+.about-visual img {
+    width: 100%;
+    height: 100%;
+    min-height: 460px;
+    object-fit: contain;
+    display: block;
+}
+
+.about-visual .watermark {
+    font-family: var(--serif);
+    font-size: 120px;
+    color: rgba(255,255,255,.8);
+    text-shadow: 0 0 30px black;
+}
+
+.about-visual .visual-caption {
+    position: absolute;
+    bottom: 22px;
+    left: 22px;
+}
+
+.about-text {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 2.1;
+    margin-top: 28px;
+}
+
+.about-text strong {
+    color: white;
+}
+
+/* PHILOSOPHY */
+
+.philosophy {
+    background: #111;
+}
+
+.philosophy-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    align-items: end;
+}
+
+.philosophy-top .section-description {
+    margin-bottom: 5px;
+}
+
+.philosophy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 70px;
+    border-top: 1px solid #393939;
+    border-bottom: 1px solid #393939;
+}
+
+.philosophy-card {
+    padding: 38px 30px;
+    border-right: 1px solid #393939;
+    transition: .4s;
+}
+
+.philosophy-card:first-child {
+    padding-left: 0;
+}
+
+.philosophy-card:last-child {
+    border-right: none;
+}
+
+.philosophy-card:hover {
+    background: rgba(255,255,255,.035);
+}
+
+.philosophy-number {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #888;
+}
+
+.philosophy-card h3 {
+    font-family: var(--serif);
+    font-size: 27px;
+    margin: 45px 0 18px;
+}
+
+.philosophy-card p {
+    color: #999;
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* SERVICES */
+
+.services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+}
+
+.services-list {
+    margin-top: 60px;
+    border-top: 1px solid var(--line);
+}
+
+.service-row {
+    display: grid;
+    grid-template-columns: 70px 1fr 1fr 50px;
+    gap: 20px;
+    align-items: center;
+    padding: 32px 15px;
+    border-bottom: 1px solid var(--line);
+    transition: .3s;
+}
+
+.service-row:hover {
+    background: #141414;
+    padding-left: 25px;
+}
+
+.service-number {
+    font-family: var(--mono);
+    color: #777;
+    font-size: 11px;
+}
+
+.service-row h3 {
+    font-size: clamp(19px, 3vw, 31px);
+    font-weight: 500;
+}
+
+.service-row p {
+    color: #888;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.service-arrow {
+    font-size: 23px;
+    text-align: right;
+    color: #999;
+}
+
+/* PORTFOLIO */
+
+.portfolio {
+    background: #111;
+}
+
+.portfolio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 25px;
+    margin-top: 60px;
+}
+
+.portfolio-card {
+    overflow: hidden;
+}
+
+.portfolio-image {
+    position: relative;
+    overflow: hidden;
+    background: #222;
+}
+
+.portfolio-image img {
+    width: 100%;
+    aspect-ratio: 16/11;
+    object-fit: cover;
+    filter: grayscale(100%) brightness(.8);
+    transition: .8s;
+}
+
+.portfolio-card:hover img {
+    transform: scale(1.05);
+    filter: grayscale(0%) brightness(.95);
+}
+
+.portfolio-info {
+    padding: 22px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+}
+
+.portfolio-info h3 {
+    font-family: var(--serif);
+    font-size: 17px;
+    letter-spacing: 1px;
+}
+
+.portfolio-info p {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: #888;
+    margin-top: 9px;
+    letter-spacing: 1px;
+}
+
+.portfolio-info span {
+    color: #aaa;
+    font-size: 20px;
+}
+
+/* PROCESS */
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 60px;
+    border-top: 1px solid var(--line);
+}
+
+.process-card {
+    padding: 30px 22px 20px 0;
+}
+
+.process-card h3 {
+    font-size: 17px;
+    margin: 30px 0 15px;
+}
+
+.process-card p {
+    font-size: 11px;
+    color: #888;
+    line-height: 2;
+}
+
+.process-card .mono {
+    color: #aaa;
+}
+
+/* FOUNDER */
+
+.founder-grid {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 90px;
+    align-items: center;
+}
+
+.founder-image {
+    background: #151515;
+    border: 1px solid #333;
+}
+
+.founder-image img {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    filter: grayscale(100%);
+}
+
+.founder-name {
+    font-family: var(--serif);
+    font-size: clamp(38px, 6vw, 65px);
+    margin: 20px 0;
+    line-height: 1.15;
+}
+
+.founder-description {
+    color: #999;
+    font-size: 12px;
+    line-height: 2.1;
+    max-width: 500px;
+}
+
+.founder-signature {
+    margin-top: 35px;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #aaa;
+}
+
+/* CONTACT */
+
+.contact {
+    position: relative;
+    background:
+        linear-gradient(rgba(0,0,0,.91),rgba(0,0,0,.94)),
+        url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1800") center/cover;
+    text-align: center;
+    padding: 130px 0;
+}
+
+.contact .section-heading {
+    font-size: clamp(40px, 8vw, 95px);
+    margin: 25px auto;
+}
+
+.contact-description {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 2;
+    max-width: 500px;
+    margin: auto;
+}
+
+.contact .button {
+    margin-top: 35px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #080808;
+    border-top: 1px solid var(--line);
+    padding: 55px 0 25px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+    padding-bottom: 50px;
+}
+
+.footer-brand {
+    font-family: var(--serif);
+    font-size: 28px;
+    letter-spacing: 3px;
+}
+
+.footer-brand p {
+    font-family: var(--sans);
+    font-size: 11px;
+    color: #777;
+    letter-spacing: 0;
+    margin-top: 15px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 60px;
+}
+
+.footer-column h4 {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #777;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.footer-column a {
+    display: block;
+    font-size: 11px;
+    color: #bbb;
+    margin-bottom: 13px;
+    transition: .3s;
+}
+
+.footer-column a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-family: var(--mono);
+    font-size: 9px;
+    color: #666;
+}
+
+/* REVEAL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width: 900px) {
+    .nav-menu {
+        gap: 15px;
+    }
+
+    .nav-menu a {
+        font-size: 8px;
+    }
+
+    .about-grid,
+    .founder-grid {
+        gap: 40px;
+    }
+
+    .process-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 650px) {
+    .container,
+    .nav-inner,
+    .hero-content {
+        width: 90%;
+    }
+
+    .nav-inner {
+        height: 72px;
+    }
+
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        background: #101010;
+        padding: 30px 5%;
+        flex-direction: column;
+        border-bottom: 1px solid #333;
+    }
+
+    .nav-menu.open {
+        display: flex;
+    }
+
+    .nav-menu a {
+        font-size: 11px;
+    }
+
+    .nav-cta {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .hero {
+        min-height: 750px;
+        height: 90vh;
+    }
+
+    .hero::after {
+        right: -10%;
+        top: 25%;
+    }
+
+    .hero h1 {
+        font-size: clamp(60px, 17vw, 100px);
+    }
+
+    .hero-footer {
+        bottom: 25px;
+        left: 5%;
+        right: 5%;
+    }
+
+    .section {
+        padding: 85px 0;
+    }
+
+    .about-grid,
+    .founder-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-visual {
+        min-height: 320px;
+    }
+
+    .philosophy-top,
+    .services-header,
+    .portfolio-header {
+        flex-direction: column;
+        align-items: start;
+    }
+
+    .philosophy-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .philosophy-card,
+    .philosophy-card:first-child {
+        border-right: none;
+        border-bottom: 1px solid #393939;
+        padding: 30px 0;
+    }
+
+    .philosophy-card:last-child {
+        border-bottom: none;
+    }
+
+    .philosophy-card h3 {
+        margin: 22px 0 12px;
+    }
+
+    .service-row {
+        grid-template-columns: 35px 1fr 25px;
+        padding: 25px 5px;
+    }
+
+    .service-row p {
+        display: none;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .process-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-links {
+        gap: 30px;
+    }
+
+    .contact {
+        padding: 90px 0;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+    <div class="nav-inner">
+
+        <a href="#home" class="brand">
+            <img src="Threefold.png" alt="THREEFOLD Logo" class="brand-logo">
+            <div class="brand-name">
+                THREEFOLD
+                <small>CREATIVE VISUAL </small>
+            </div>
+        </a>
+
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#about">TENTANG</a></li>
+            <li><a href="#services">LAYANAN</a></li>
+            <li><a href="#portfolio">PORTOFOLIO</a></li>
+            <li><a href="#founder">FOUNDER</a></li>
+        </ul>
+
+        <a href="#contact" class="nav-cta">MULAI PROYEK ↗</a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
+            ☰
+        </button>
+    </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+    <img src="Threefold.png" class="hero-background" alt="THREEFOLD Logo">
+    <div class="hero-content reveal">
+
+        <div class="hero-label">
+            INDEPENDENT CREATIVE VISUAL
+        </div>
+
+        <h1>
+            <span>THREE</span>
+            <span class="second">FOLD.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+            Kami menghadirkan perspektif, cerita, dan identitas
+            melalui karya visual yang dirancang dengan karakter.
+            Dari sebuah gagasan menjadi sesuatu yang nyata.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#portfolio" class="button primary">
+                LIHAT KARYA <span>↗</span>
+            </a>
+
+            <a href="#services" class="button secondary">
+                JELAJAHI LAYANAN
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-footer">
+        <div class="mono">EST. 2026 / INDONESIA</div>
+        <div class="mono">VISUALS WITH PURPOSE — 3X</div>
+    </div>
+</header>
+
+<!-- INTRO -->
+<div class="intro-strip">
+    <div class="container strip-inner">
+        <div class="strip-item">PHOTOGRAPHY</div>
+        <div class="strip-item">✳</div>
+        <div class="strip-item">VIDEOGRAPHY</div>
+        <div class="strip-item">✳</div>
+        <div class="strip-item">POST-PRODUCTION</div>
+        <div class="strip-item">✳</div>
+        <div class="strip-item">CREATIVE DESIGN</div>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+    <div class="container about-grid">
+
+        <div class="about-visual reveal">
+            <img src="PosterL.png" alt="THREEFOLD Poster">
+            <div class="visual-caption mono">
+                FIG. 001 — THE IDENTITY
+            </div>
+        </div>
+
+        <div class="reveal">
+            <div class="accent-line"></div>
+            <div class="mono">01 / TENTANG THREEFOLD</div>
+
+            <h2 class="section-heading" style="margin-top:25px">
+                Lebih dari sekadar sebuah karya.
+            </h2>
+
+            <p class="about-text">
+                THREEFOLD merupakan kreatif independen
+                yang berfokus pada fotografi, videografi,
+                dan produksi visual.
+
+                <br><br>
+
+                Kami percaya bahwa setiap momen memiliki cerita,
+                setiap ide memiliki kemungkinan, dan setiap
+                karya memiliki identitasnya sendiri.
+
+                <br><br>
+
+                Melalui pendekatan kreatif dan perhatian terhadap
+                detail, kami berusaha menghadirkan hasil yang
+                <strong>tidak hanya terlihat menarik, tetapi juga
+                memiliki makna.</strong>
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="section philosophy">
+    <div class="container">
+
+        <div class="philosophy-top reveal">
+            <div>
+                <div class="accent-line"></div>
+                <div class="mono">02 / FILOSOFI</div>
+
+                <h2 class="section-heading" style="margin-top:25px">
+                    Three elements.<br>
+                    One identity.
+                </h2>
+            </div>
+
+            <p class="section-description">
+                THREEFOLD dibangun atas tiga nilai yang menjadi
+                fondasi dari sebuah hasil visual yang seimbang.
+            </p>
+        </div>
+
+        <div class="philosophy-grid">
+
+            <div class="philosophy-card reveal">
+                <div class="philosophy-number">01 / APERTURE</div>
+                <h3>Aperture</h3>
+                <p>
+                    Aperture adalah bukaan pada lensa kamera yang mengatur jumlah cahaya masuk ke sensor 
+                    sekaligus mengendalikan kedalaman ruang dan tingkat keburaman latar belakang foto.
+                </p>
+            </div>
+
+            <div class="philosophy-card reveal">
+                <div class="philosophy-number">02 / ISO</div>
+                <h3>ISO</h3>
+                <p>
+                    ISO adalah tingkat sensitivitas sensor kamera terhadap cahaya yang memengaruhi kecerahan
+                    foto serta tingkat noise atau bintik pada hasil gambar.
+                </p>
+            </div>
+
+            <div class="philosophy-card reveal">
+                <div class="philosophy-number">03 / SHUTTER SPEED</div>
+                <h3>Shutter Speed</h3>
+                <p>
+                    Shutter speed adalah kecepatan rana kamera dalam membuka dan menutup untuk mengatur lamanya 
+                    cahaya masuk ke sensor sekaligus menentukan bagaimana gerakan objek terekam dalam foto.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+    <div class="container">
+
+        <div class="services-header reveal">
+            <div>
+                <div class="accent-line"></div>
+                <div class="mono">03 / LAYANAN KAMI</div>
+
+                <h2 class="section-heading" style="margin-top:25px">
+                    Apa yang bisa<br>kami kerjakan?
+                </h2>
+            </div>
+
+            <p class="section-description">
+                Setiap proyek memiliki kebutuhan yang berbeda.
+                Kami menyediakan layanan visual yang dapat
+                disesuaikan dengan konsep dan tujuan proyek Anda.
+            </p>
+        </div>
+
+        <div class="services-list">
+
+            <div class="service-row reveal">
+                <div class="service-number">01</div>
+                <h3>Fotografi</h3>
+                <p>
+                    Dokumentasi acara, Wedding, Graduation,
+                    Engagement, prewedding, dan kebutuhan komersial.
+                </p>
+                <div class="service-arrow">↗</div>
+            </div>
+
+            <div class="service-row reveal">
+                <div class="service-number">02</div>
+                <h3>Videografi</h3>
+                <p>
+                    Video dokumentasi, cinematic,
+                    promosi, dan konten visual.
+                </p>
+                <div class="service-arrow">↗</div>
+            </div>
+
+            <div class="service-row reveal">
+                <div class="service-number">03</div>
+                <h3>Editing</h3>
+                <p>
+                    Pengolahan foto, color grading,
+                    dan penyuntingan video.
+                </p>
+                <div class="service-arrow">↗</div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="section portfolio" id="portfolio">
+    <div class="container">
+
+        <div class="portfolio-header reveal">
+            <div>
+                <div class="accent-line"></div>
+                <div class="mono">04 / PORTOFOLIO</div>
+
+                <h2 class="section-heading" style="margin-top:25px">
+                    Karya pilihan.
+                </h2>
+            </div>
+
+            <p class="section-description">
+                Sebuah gambaran dari perspektif, kreativitas,
+                dan proses visual yang kami hadirkan.
+            </p>
+        </div>
+
+        <div class="portfolio-grid">
+
+            <article class="portfolio-card reveal">
+                <div class="portfolio-image">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1000"
+                    alt="Dokumentasi pernikahan">
+                </div>
+                <div class="portfolio-info">
+                    <div>
+                        <h3>Wedding Stories</h3>
+                        <p>WEDDING PHOTOGRAPHY</p>
+                    </div>
+                    <span>↗</span>
+                </div>
+            </article>
+
+            <article class="portfolio-card reveal">
+                <div class="portfolio-image">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1000"
+                    alt="Portrait photography">
+                </div>
+                <div class="portfolio-info">
+                    <div>
+                        <h3>Event</h3>
+                        <p>DOCUMENTARY PHOTOGRAPHY</p>
+                    </div>
+                    <span>↗</span>
+                </div>
+            </article>
+
+            <article class="portfolio-card reveal">
+                <div class="portfolio-image">
+                    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1000"
+                    alt="Commercial photography">
+                </div>
+                <div class="portfolio-info">
+                    <div>
+                        <h3>Commercial Space</h3>
+                        <p>COMMERCIAL VISUAL</p>
+                    </div>
+                    <span>↗</span>
+                </div>
+            </article>
+
+            <article class="portfolio-card reveal">
+                <div class="portfolio-image">
+                    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000"
+                    alt="Landscape photography">
+                </div>
+                <div class="portfolio-info">
+                    <div>
+                        <h3>Beyond The Frame</h3>
+                        <p>CINEMATIC VISUAL</p>
+                    </div>
+                    <span>↗</span>
+                </div>
+            </article>
+
+        </div>
+
+        <p class="mono" style="margin-top:35px;line-height:2">
+            * GAMBAR DI ATAS MERUPAKAN GAMBAR CONTOH.
+            GANTI DENGAN HASIL KARYA ASLI THREEFOLD SEBELUM DIPUBLIKASIKAN.
+        </p>
+
+    </div>
+</section>
+
+<!-- WORK PROCESS -->
+<section class="section" id="process">
+    <div class="container">
+
+        <div class="reveal">
+            <div class="accent-line"></div>
+            <div class="mono">05 / ALUR KERJA</div>
+
+            <h2 class="section-heading" style="margin-top:25px">
+                Dari ide menjadi karya.
+            </h2>
+
+            <p class="section-description">
+                Kami menjaga proses kerja tetap terarah,
+                transparan, dan mudah dipahami oleh setiap klien.
+            </p>
+        </div>
+
+        <div class="process-grid">
+
+            <div class="process-card reveal">
+                <div class="mono">STEP 01</div>
+                <h3>Konsultasi</h3>
+                <p>
+                    Memahami kebutuhan, konsep, referensi,
+                    dan tujuan proyek Anda.
+                </p>
+            </div>
+
+            <div class="process-card reveal">
+                <div class="mono">STEP 02</div>
+                <h3>Perencanaan</h3>
+                <p>
+                    Menyusun konsep, penawaran,
+                    jadwal, dan kebutuhan produksi.
+                </p>
+            </div>
+
+            <div class="process-card reveal">
+                <div class="mono">STEP 03</div>
+                <h3>Produksi</h3>
+                <p>
+                    Melaksanakan proses pengambilan
+                    gambar dan pembuatan karya.
+                </p>
+            </div>
+
+            <div class="process-card reveal">
+                <div class="mono">STEP 04</div>
+                <h3>Penyerahan</h3>
+                <p>
+                    Proses penyuntingan, pemeriksaan,
+                    dan penyerahan hasil akhir.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="section" id="founder">
+    <div class="container founder-grid">
+
+        <div class="founder-image reveal">
+            <img src="FotoPribadi.jpeg"
+            alt="Founder THREEFOLD">
+        </div>
+
+        <div class="reveal">
+            <div class="accent-line"></div>
+            <div class="mono">06 / FOUNDER</div>
+
+            <h2 class="founder-name">
+                Rabtsani<br>Aziz.
+            </h2>
+
+            <div class="mono">
+                FOUNDER & CREATIVE DIRECTOR
+            </div>
+
+            <p class="founder-description" style="margin-top:25px">
+                THREEFOLD dibangun dari sebuah ambisi untuk
+                menghadirkan karya visual yang memiliki
+                identitas dan karakter.
+
+                <br><br>
+
+                Berawal dari ketertarikan terhadap fotografi,
+                videografi, dan dunia kreatif, THREEFOLD menjadi
+                ruang untuk mengembangkan gagasan menjadi
+                karya yang lebih besar.
+
+                <br><br>
+
+                Bagi saya, setiap proses memiliki cerita.
+                Dan setiap cerita layak mendapatkan
+                cara terbaik untuk disampaikan.
+            </p>
+
+            <div class="founder-signature">
+                THE PERSON BEHIND THREEFOLD / INDONESIA
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <div class="container reveal">
+
+        <div class="mono">07 / MULAI PROYEK BERSAMA KAMI</div>
+
+        <h2 class="section-heading">
+            PUNYA IDE?<br>
+            MARI WUJUDKAN.
+        </h2>
+
+        <p class="contact-description">
+            Ceritakan konsep dan kebutuhan proyek Anda.
+            Kami terbuka untuk berdiskusi dan menciptakan
+            sesuatu yang bermakna bersama.
+        </p>
+
+        <!-- GANTI NOMOR WHATSAPP -->
+        <a href="https://wa.me/6289673145449"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="button primary">
+            HUBUNGI THREEFOLD ↗
+        </a>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+
+        <div class="footer-top">
+
+            <div class="footer-brand">
+                THREEFOLD.
+                <p>
+                    Studio kreatif independen.<br>
+                    Menciptakan visual dengan karakter.
+                </p>
+            </div>
+
+            <div class="footer-links">
+
+                <div class="footer-column">
+                    <h4>NAVIGASI</h4>
+                    <a href="#about">Tentang Kami</a>
+                    <a href="#services">Layanan</a>
+                    <a href="#portfolio">Portofolio</a>
+                    <a href="#founder">Founder</a>
+                </div>
+
+                <div class="footer-column">
+                    <h4>HUBUNGI</h4>
+                    <!-- GANTI LINK INSTAGRAM -->
+                    <a href="https://www.instagram.com/three.fold3x?evlk=MTJqN3FuNnFxeGk3MQ=="
+                    target="_blank">Instagram ↗</a>
+
+                    <!-- GANTI NOMOR WHATSAPP -->
+                    <a href="https://wa.me/6289673145449"
+                    target="_blank">WhatsApp ↗</a>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© <span id="year"></span> THREEFOLD. ALL RIGHTS RESERVED.</span>
+            <span>AMBITION. REVENGE. REDEMPTION.</span>
+        </div>
+
+    </div>
+</footer>
+
+<script>
+
+// MOBILE NAVIGATION
+const menuToggle = document.getElementById('menuToggle');
+const navMenu = document.getElementById('navMenu');
+
+menuToggle.addEventListener('click', () => {
+    navMenu.classList.toggle('open');
+    menuToggle.textContent =
+        navMenu.classList.contains('open') ? '✕' : '☰';
+});
+
+// CLOSE MENU AFTER CLICK
+document.querySelectorAll('.nav-menu a').forEach(link => {
+    link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        menuToggle.textContent = '☰';
+    });
+});
+
+// SCROLL REVEAL
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
+});
+
+// AUTOMATIC YEAR
+document.getElementById('year').textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
